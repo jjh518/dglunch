@@ -41,8 +41,27 @@ menu_data = {
 }
 
 # ==========================================
-# 3. 세션 상태(session_state) 초기화
+# 3. 세션 상태(session_state) 초기화 (에러 수정된 부분!)
 # ==========================================
 # 각 메뉴별 하트 개수 초기화
 for menu in menu_data.keys():
-    if menu not in st.session_
+    if menu not in st.session_state:
+        st.session_state[menu] = 0
+
+# 하트 폭탄 애니메이션 실행 플래그
+if "heart_clicked" not in st.session_state:
+    st.session_state.heart_clicked = False
+
+# 하트 버튼을 눌렀을 때 실행되는 함수
+def on_heart_click(menu_name):
+    st.session_state[menu_name] += 1
+    st.session_state.heart_clicked = True
+
+# ==========================================
+# 4. 날마다(요일별) 달라지는 배경 테마 설정
+# ==========================================
+weekday_themes = [
+    {"day": "월요일", "bg": "linear-gradient(135deg, #FFE5E5 0%, #FFF3E0 100%)", "accent": "활기찬 한 주의 시작! 🍓"},
+    {"day": "화요일", "bg": "linear-gradient(135deg, #FFFDE7 0%, #FFF8E1 100%)", "accent": "달콤하고 부드러운 화요일 🍋"},
+    {"day": "수요일", "bg": "linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 100%)", "accent": "상쾌한 수요일 🌿"},
+    {"day": "목요일", "bg": "linear-gradient(135deg, #E1
