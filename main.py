@@ -1,12 +1,32 @@
 import streamlit as st
-from datetime import datetime
+from datetime import datetime, date
 import random
 
-# 1. 페이지 기본 설정 (반드시 가장 처음에 와야 합니다)
+# 1. 페이지 기본 설정
 st.set_page_config(page_title="두근두근 급식실", page_icon="💓", layout="centered")
 
 # ==========================================
-# 2. 오늘 메뉴 데이터 정의
+# 2. 크리스마스 D-Day 계산기 🎄
+# ==========================================
+today = date.today()
+# 올해 연도의 12월 25일을 크리스마스로 설정합니다.
+christmas = date(today.year, 12, 25)
+
+# 만약 오늘이 올해 크리스마스를 지났다면, 내년 크리스마스로 바꿉니다.
+if today > christmas:
+    christmas = date(today.year + 1, 12, 25)
+
+# 날짜끼리 빼면 며칠이 남았는지(days) 계산할 수 있습니다.
+d_day = (christmas - today).days
+
+if d_day == 0:
+    d_day_text = "🎄 오늘은 즐거운 메리 크리스마스! 🎅"
+else:
+    d_day_text = f"🎄 크리스마스까지 **D-{d_day}** 🎅"
+
+
+# ==========================================
+# 3. 오늘 메뉴 데이터 정의
 # ==========================================
 menu_data = {
     "친환경잡곡밥": {
@@ -41,24 +61,22 @@ menu_data = {
 }
 
 # ==========================================
-# 3. 세션 상태(session_state) 초기화
+# 4. 세션 상태(session_state) 초기화
 # ==========================================
-# 각 메뉴별 하트 개수 초기화
 for menu in menu_data.keys():
     if menu not in st.session_state:
         st.session_state[menu] = 0
 
-# 하트 폭탄 애니메이션 실행 여부 기억하기
 if "heart_clicked" not in st.session_state:
     st.session_state.heart_clicked = False
 
-# 버튼이 눌렸을 때 실행될 함수
 def on_heart_click(menu_name):
     st.session_state[menu_name] += 1
     st.session_state.heart_clicked = True
 
+
 # ==========================================
-# 4. 날마다(요일별) 달라지는 배경 테마
+# 5. 날마다(요일별) 달라지는 배경 테마
 # ==========================================
 weekday_themes = [
     {"day": "월요일", "bg": "linear-gradient(135deg, #FFE5E5 0%, #FFF3E0 100%)", "accent": "활기찬 한 주의 시작! 🍓"},
@@ -70,7 +88,6 @@ weekday_themes = [
     {"day": "일요일", "bg": "linear-gradient(135deg, #EDE7F6 0%, #F8BBD0 100%)", "accent": "차분한 힐링 라벤더 🌸"}
 ]
 
-# 오늘의 요일 계산 후 배경 적용
 today_index = datetime.now().weekday()
 current_theme = weekday_themes[today_index]
 
@@ -87,30 +104,33 @@ st.markdown(
 )
 
 # ==========================================
-# 5. 하트 대량 발사 애니메이션
+# 6. 하트 대량 발사 애니메이션 (여러 번 눌러도 작동하도록 고침!)
 # ==========================================
 if st.session_state.heart_clicked:
     heart_icons = ["💖", "💕", "💗", "💓", "❤️", "💘", "✨"]
     
-    hearts_html = """
+    # 💡 [핵심 학습 포인트] 매번 새로운 아이디를 만들어서 브라우저가 새 애니메이션으로 착각하게 만듭니다.
+    anim_id = random.randint(10000, 99999)
+    
+    # CSS 클래스 이름에 anim_id를 붙여줍니다.
+    hearts_html = f"""
     <style>
-    @keyframes burstUp {
-        0% { transform: translateY(105vh) scale(0.5); opacity: 1; }
-        50% { transform: translateY(50vh) scale(1.3); opacity: 0.9; }
-        100% { transform: translateY(-20vh) scale(1.5); opacity: 0; }
-    }
-    .burst-heart {
+    @keyframes burstUp_{anim_id} {{
+        0% {{ transform: translateY(105vh) scale(0.5); opacity: 1; }}
+        50% {{ transform: translateY(50vh) scale(1.3); opacity: 0.9; }}
+        100% {{ transform: translateY(-20vh) scale(1.5); opacity: 0; }}
+    }}
+    .burst-heart-{anim_id} {{
         position: fixed;
         bottom: -20px;
         pointer-events: none;
         z-index: 999999;
-        animation-name: burstUp;
+        animation-name: burstUp_{anim_id};
         animation-fill-mode: forwards;
-    }
+    }}
     </style>
     """
     
-    # 25개의 랜덤 하트 생성
     for _ in range(25):
         icon = random.choice(heart_icons)
         left = random.randint(3, 94)
@@ -119,23 +139,26 @@ if st.session_state.heart_clicked:
         delay = round(random.uniform(0.0, 0.5), 2)
         
         hearts_html += (
-            f'<div class="burst-heart" '
+            f'<div class="burst-heart-{anim_id}" '
             f'style="left: {left}%; font-size: {size}px; animation-duration: {duration}s; animation-delay: {delay}s;">'
             f'{icon}</div>'
         )
     
     st.markdown(hearts_html, unsafe_allow_html=True)
-    # 한 번 실행 후 다시 False로 바꿔줍니다.
     st.session_state.heart_clicked = False
 
+
 # ==========================================
-# 6. 본문 화면 구성
+# 7. 본문 화면 구성
 # ==========================================
 st.title("두근두근 급식실 💓")
+
+# 크리스마스 D-Day 알림을 예쁘게 띄워줍니다.
+st.info(d_day_text, icon="🔔")
+
 st.write(f"오늘의 테마: **{current_theme['accent']}**")
 st.caption("12월 3일(목) 점심 급식 식단표")
 
-# 알레르기 안내
 with st.expander("⚠️ 오늘의 알레르기 유발 성분 안내 (클릭하여 확인)"):
     st.write("알레르기 체질인 학생은 아래 성분을 반드시 확인 후 식사하세요!")
     for name, info in menu_data.items():
@@ -143,13 +166,12 @@ with st.expander("⚠️ 오늘의 알레르기 유발 성분 안내 (클릭하�
 
 st.write("---")
 
-# 오늘의 대표 메인 요리 (설렁탕)
+# 👑 오늘의 대표 메인 요리
 main_menu_name = "설렁탕"
 main_info = menu_data[main_menu_name]
 
 st.markdown("### 👑 오늘의 대표 메인 요리")
 
-# 화면을 2칸으로 나누어 배치
 m_col1, m_col2 = st.columns([1.2, 2])
 with m_col1:
     st.image(main_info["img"], width=180)
@@ -167,7 +189,7 @@ with m_col2:
 st.write("---")
 st.subheader("📋 전체 메뉴 리스트")
 
-# 전체 메뉴 리스트 출력
+# 📋 전체 메뉴 리스트 출력
 for menu, info in menu_data.items():
     col1, col2, col3 = st.columns([1.2, 2.8, 1.2])
     
@@ -179,7 +201,7 @@ for menu, info in menu_data.items():
         st.caption(f"알레르기: {info['allergy']}")
         
     with col3:
-        st.write("") # 버튼 위치를 조금 아래로 내리기 위한 빈 줄
+        st.write("") 
         st.button(
             f"❤️ {st.session_state[menu]}",
             key=f"btn_list_{menu}",
