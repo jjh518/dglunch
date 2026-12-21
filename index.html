@@ -3,345 +3,86 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>당곡고등학교 크리스마스 급식표</title>
+  <title>당곡고 급식 · 크리스마스판 v2</title>
   <style>
     * { box-sizing: border-box; }
-    [hidden] { display: none !important; }
-
     body {
       margin: 0;
-      padding: 24px 16px;
-      background: #eef5f0;
-      color: #20342b;
-      font-family: system-ui, sans-serif;
-      line-height: 1.6;
+      padding: 20px 14px;
+      background: #eaf3ec;
+      color: #233a2e;
+      font: 1rem/1.6 system-ui, sans-serif;
     }
-
     main { max-width: 760px; margin: auto; }
-
     header {
-      padding: 28px 20px;
-      border-bottom: 6px solid #e6ba62;
+      padding: 26px 16px;
       border-radius: 20px;
-      background: #174c37;
-      color: #fff;
+      border-bottom: 7px solid #edc875;
+      background: #154733;
+      color: white;
       text-align: center;
     }
-
-    .snow { color: #ffe1a0; letter-spacing: .5em; }
-    h1 { margin: 6px 0; font-size: clamp(1.5rem, 5vw, 2.3rem); }
-    h2 { margin: 0 0 12px; font-size: 1.3rem; }
-    header p { margin: 0; }
-
-    .card {
+    header p, h1 { margin: 4px 0; }
+    h1 { font-size: clamp(1.5rem, 5vw, 2.2rem); }
+    h2 { margin-top: 0; font-size: 1.25rem; }
+    .snow { color: #ffdf96; letter-spacing: .4em; }
+    section {
       margin-top: 16px;
       padding: clamp(16px, 4vw, 26px);
-      border: 1px solid #d9e3da;
+      border: 1px solid #d8e5da;
       border-radius: 16px;
-      background: #fff;
+      background: white;
     }
-
-    label { display: block; margin-bottom: 6px; font-weight: 700; }
+    label { display: block; font-weight: 700; }
     input, button { font: inherit; }
-    input {
-      padding: 8px 12px;
-      border: 1px solid #61796a;
+    input, button {
+      padding: 6px 10px;
+      border: 1px solid #426e57;
       border-radius: 8px;
-      color: inherit;
+      background: white;
+      color: #154733;
     }
-
-    :focus-visible { outline: 3px solid #2469ab; outline-offset: 3px; }
-
+    button { cursor: pointer; font-weight: 700; }
+    button[aria-current="date"] { background: #154733; color: white; }
+    :focus-visible { outline: 3px solid #2067aa; outline-offset: 3px; }
     .warning {
-      padding: 12px 14px;
-      border-left: 5px solid #a92535;
+      padding: 10px 14px;
+      border-left: 5px solid #a6293b;
       border-radius: 8px;
-      background: #fff0ef;
-      color: #741727;
+      background: #fff0ee;
+      color: #792033;
     }
-
-    #week, #menu { margin: 0; padding: 0; list-style: none; }
-
-    .day, .dish {
-      padding: 10px 0;
-      border-bottom: 1px solid #e4ebe5;
-    }
-
-    .day:last-child, .dish:last-child { border-bottom: 0; }
-
-    .day button {
-      padding: 5px 12px;
-      border: 1px solid #174c37;
-      border-radius: 8px;
-      background: #fff;
-      color: #174c37;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .day button[aria-current="date"] { background: #174c37; color: #fff; }
-    .day p { margin: 6px 0 0; }
-    .allergens { display: block; color: #741727; }
-    .muted { color: #47594f; }
-    #calories { font-weight: 700; }
+    .alert { color: #792033; font-weight: 700; }
+    .muted { color: #4c6054; }
+    ul:empty { display: none; }
+    #week, #menu { padding: 0; list-style: none; }
+    li { padding: 9px 0; border-bottom: 1px solid #e1ebe3; }
+    li:last-child { border-bottom: 0; }
+    li p { margin: 4px 0 0; }
   </style>
 </head>
 <body>
   <main>
     <header>
-      <div class="snow" aria-hidden="true">❄ ✦ ❄</div>
-      <h1>🎄 당곡고등학교 크리스마스 급식표</h1>
-      <p>오늘의 점심과 이번 주 알레르기 정보를 확인하세요.</p>
+      <p class="snow" aria-hidden="true">❄ ✦ ❄</p>
+      <h1>🎄 당곡고등학교 급식표</h1>
+      <p>크리스마스판 v2</p>
     </header>
 
-    <section class="card" aria-labelledby="daily-title">
-      <h2 id="daily-title">날짜별 점심 메뉴</h2>
-      <label for="meal-date">급식 날짜</label>
-      <input id="meal-date" type="date" required>
+    <section aria-labelledby="daily-title">
+      <h2 id="daily-title">선택한 날의 점심</h2>
+      <label for="date">급식 날짜</label>
+      <input id="date" type="date" required>
 
       <p class="warning">
-        <strong>알레르기 주의:</strong>
-        알레르기가 있다면 먹기 전에 학교의 공식 급식 안내를 확인하고,
-        해당 재료나 조리 중 교차 접촉이 걱정되면 급식실에 문의하세요.
-        번호가 표시되지 않았다고 해서 안전하다는 뜻은 아닙니다.
+        <strong>알레르기 주의:</strong> 해당 식품에 알레르기가 있다면 먹기 전에
+        학교의 공식 급식 안내를 확인하고, 재료나 조리 중 교차 접촉이 걱정되면
+        급식실에 문의하세요. 번호 표기가 없다고 해서 안전하다는 뜻은 아닙니다.
       </p>
 
       <p id="daily-status" role="status"></p>
-      <ul id="menu" hidden></ul>
+      <ul id="menu"></ul>
       <p id="calories" hidden></p>
     </section>
 
-    <section class="card" aria-labelledby="week-title">
-      <h2 id="week-title">요일별 알레르기 유발 식품</h2>
-      <p id="week-range" class="muted"></p>
-      <p class="muted">그날의 점심 메뉴에 표시된 식품을 모았습니다. 요일을 누르면 메뉴별로 확인할 수 있어요.</p>
-      <p id="week-status" role="status"></p>
-      <ul id="week"></ul>
-    </section>
-  </main>
-
-  <script>
-    const endpoint = "https://open.neis.go.kr/hub/mealServiceDietInfo";
-    const allergenNames = [
-      "", "난류", "우유", "메밀", "땅콩", "대두", "밀", "고등어",
-      "게", "새우", "돼지고기", "복숭아", "토마토", "아황산류",
-      "호두", "닭고기", "쇠고기", "오징어",
-      "조개류(굴·전복·홍합 포함)", "잣"
-    ];
-    const weekdays = ["월", "화", "수", "목", "금", "토", "일"];
-
-    const dateInput = document.querySelector("#meal-date");
-    const dailyStatus = document.querySelector("#daily-status");
-    const menu = document.querySelector("#menu");
-    const calories = document.querySelector("#calories");
-    const weekRange = document.querySelector("#week-range");
-    const weekStatus = document.querySelector("#week-status");
-    const weekList = document.querySelector("#week");
-
-    let latestRequest = 0;
-
-    function todayInKorea() {
-      const parts = new Intl.DateTimeFormat("en-CA", {
-        timeZone: "Asia/Seoul",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit"
-      }).formatToParts(new Date());
-      const get = type => parts.find(part => part.type === type).value;
-      return `${get("year")}-${get("month")}-${get("day")}`;
-    }
-
-    function datesInWeek(iso) {
-      // 날짜 계산에 UTC를 사용해 접속한 기기의 시간대에 영향을 받지 않게 합니다.
-      const monday = new Date(`${iso}T00:00:00Z`);
-      monday.setUTCDate(monday.getUTCDate() - (monday.getUTCDay() + 6) % 7);
-
-      return weekdays.map((_, index) => {
-        const date = new Date(monday);
-        date.setUTCDate(monday.getUTCDate() + index);
-        return date.toISOString().slice(0, 10);
-      });
-    }
-
-    function parseMenu(text) {
-      return text.split(/<br\s*\/?>/i).map(line => {
-        const codes = [];
-        // 메뉴 끝에 붙은 숫자 괄호만 떼고, 음식 이름의 일반 괄호는 유지합니다.
-        const name = line.trim().replace(
-          /(?:\s*\(\s*\d+(?:\s*\.\s*\d+)*\s*\.?\s*\))+$/,
-          suffix => {
-            codes.push(...(suffix.match(/\d+/g) ?? []).map(Number));
-            return "";
-          }
-        ).trim();
-
-        return { name, codes };
-      }).filter(dish => dish.name);
-    }
-
-    function describeAllergens(codes) {
-      return [...new Set(codes)]
-        .sort((a, b) => a - b)
-        .map(code => allergenNames[code] || `미확인 번호 ${code}`)
-        .join(", ");
-    }
-
-    async function fetchMeal(iso) {
-      const ymd = iso.replace(/-/g, "");
-      const params = new URLSearchParams({
-        Type: "json",
-        ATPT_OFCDC_SC_CODE: "B10",
-        SD_SCHUL_CODE: "7010073",
-        MMEAL_SC_CODE: "2",
-        MLSV_YMD: ymd
-      });
-
-      const response = await fetch(`${endpoint}?${params}`);
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-      const data = await response.json();
-      if (data.RESULT?.CODE === "INFO-200") return null;
-
-      const rows = data.mealServiceDietInfo?.[1]?.row;
-      if (!Array.isArray(rows)) {
-        throw new Error(data.RESULT?.CODE ?? "예상하지 못한 응답 형식");
-      }
-
-      const row = rows.find(item => String(item.MLSV_YMD) === ymd);
-      return row ? {
-        dishes: parseMenu(row.DDISH_NM ?? ""),
-        calories: row.CAL_INFO?.trim() ?? ""
-      } : null;
-    }
-
-    function showDaily(iso, result) {
-      if (result.state === "error") {
-        dailyStatus.textContent = "급식 정보를 불러오지 못했습니다. 인터넷 연결을 확인하거나 잠시 뒤 다시 시도해 주세요.";
-        return;
-      }
-
-      const meal = result.meal;
-      if (!meal) {
-        dailyStatus.textContent = `${iso}: 등록된 점심 급식이 없습니다.`;
-        return;
-      }
-
-      dailyStatus.textContent = meal.dishes.length
-        ? `${iso} 점심 메뉴입니다.`
-        : `${iso}: 등록된 메뉴가 없습니다.`;
-
-      for (const dish of meal.dishes) {
-        const item = document.createElement("li");
-        item.className = "dish";
-
-        const name = document.createElement("strong");
-        name.textContent = dish.name;
-
-        const info = document.createElement("span");
-        const listed = describeAllergens(dish.codes);
-        info.className = listed ? "allergens" : "muted";
-        info.textContent = listed
-          ? `알레르기 주의: ${listed}`
-          : "알레르기 번호 표기 없음";
-
-        item.append(name, info);
-        menu.append(item);
-      }
-
-      menu.hidden = meal.dishes.length === 0;
-      calories.textContent = meal.calories
-        ? `칼로리: ${meal.calories}`
-        : "칼로리 정보가 없습니다.";
-      calories.hidden = false;
-    }
-
-    function createDay(iso, index, selected, requestId) {
-      const item = document.createElement("li");
-      item.className = "day";
-
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = `${weekdays[index]}요일 · ${iso.slice(5).replace("-", "/")}`;
-      if (iso === selected) button.setAttribute("aria-current", "date");
-
-      button.addEventListener("click", () => {
-        dateInput.value = iso;
-        dateInput.focus();
-        loadWeek();
-      });
-
-      const info = document.createElement("p");
-      info.className = "muted";
-      info.textContent = "조회 중…";
-
-      item.append(button, info);
-      weekList.append(item);
-
-      return async function loadDay() {
-        let result;
-        try {
-          result = { state: "ok", meal: await fetchMeal(iso) };
-        } catch (error) {
-          console.error(`${iso} 급식 조회 실패:`, error);
-          result = { state: "error" };
-        }
-
-        // 날짜를 빠르게 바꿔도 이전 조회 결과가 새 화면을 덮어쓰지 않습니다.
-        if (requestId !== latestRequest) return;
-
-        if (result.state === "error") {
-          info.textContent = "조회 실패 — 급식 및 알레르기 정보 확인 불가";
-        } else if (!result.meal) {
-          info.textContent = "등록된 점심 급식 없음";
-        } else if (result.meal.dishes.length === 0) {
-          info.textContent = "등록된 메뉴 없음 — 알레르기 정보 확인 불가";
-        } else {
-          const listed = describeAllergens(result.meal.dishes.flatMap(dish => dish.codes));
-          info.className = listed ? "allergens" : "muted";
-          info.textContent = listed
-            ? `알레르기 주의: ${listed}`
-            : "등록된 메뉴에 알레르기 번호 표기 없음";
-        }
-
-        if (iso === selected) showDaily(iso, result);
-      };
-    }
-
-    async function loadWeek() {
-      const requestId = ++latestRequest;
-      const selected = dateInput.value;
-
-      menu.replaceChildren();
-      menu.hidden = true;
-      calories.hidden = true;
-      weekList.replaceChildren();
-      weekRange.textContent = "";
-      weekStatus.textContent = "";
-
-      if (!dateInput.validity.valid || !/^\d{4}-\d{2}-\d{2}$/.test(selected)) {
-        dailyStatus.textContent = "날짜를 선택해 주세요.";
-        return;
-      }
-
-      const dates = datesInWeek(selected);
-      weekRange.textContent = `${dates[0]} ~ ${dates[6]}`;
-      dailyStatus.textContent = "점심 정보를 불러오는 중입니다…";
-      weekStatus.textContent = "요일별 정보를 불러오는 중입니다…";
-
-      // 인증키 없이 한 요청에 최대 5건이므로 날짜별로 조회합니다.
-      const jobs = dates.map((iso, index) => createDay(iso, index, selected, requestId));
-      const selectedIndex = dates.indexOf(selected);
-      await Promise.all([
-        jobs[selectedIndex](),
-        ...jobs.filter((_, index) => index !== selectedIndex).map(run => run())
-      ]);
-
-      if (requestId === latestRequest) weekStatus.textContent = "";
-    }
-
-    dateInput.value = todayInKorea();
-    dateInput.addEventListener("change", loadWeek);
-    loadWeek();
-  </script>
-</body>
-</html>
+    <section aria-labelledby="week-title
